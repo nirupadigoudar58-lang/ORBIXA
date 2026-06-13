@@ -9,8 +9,86 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TrustRouteImport } from './routes/trust'
+import { Route as StudioRouteImport } from './routes/studio'
+import { Route as SportsRouteImport } from './routes/sports'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as PayRouteImport } from './routes/pay'
+import { Route as MoviesRouteImport } from './routes/movies'
+import { Route as MarketplaceRouteImport } from './routes/marketplace'
+import { Route as GamingRouteImport } from './routes/gaming'
+import { Route as FollowingRouteImport } from './routes/following'
+import { Route as FollowersRouteImport } from './routes/followers'
+import { Route as EducationRouteImport } from './routes/education'
+import { Route as ChatRouteImport } from './routes/chat'
+import { Route as AiRouteImport } from './routes/ai'
 import { Route as IndexRouteImport } from './routes/index'
 
+const TrustRoute = TrustRouteImport.update({
+  id: '/trust',
+  path: '/trust',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudioRoute = StudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SportsRoute = SportsRouteImport.update({
+  id: '/sports',
+  path: '/sports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PayRoute = PayRouteImport.update({
+  id: '/pay',
+  path: '/pay',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MoviesRoute = MoviesRouteImport.update({
+  id: '/movies',
+  path: '/movies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketplaceRoute = MarketplaceRouteImport.update({
+  id: '/marketplace',
+  path: '/marketplace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamingRoute = GamingRouteImport.update({
+  id: '/gaming',
+  path: '/gaming',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FollowingRoute = FollowingRouteImport.update({
+  id: '/following',
+  path: '/following',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FollowersRoute = FollowersRouteImport.update({
+  id: '/followers',
+  path: '/followers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EducationRoute = EducationRouteImport.update({
+  id: '/education',
+  path: '/education',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiRoute = AiRouteImport.update({
+  id: '/ai',
+  path: '/ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +97,214 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai': typeof AiRoute
+  '/chat': typeof ChatRoute
+  '/education': typeof EducationRoute
+  '/followers': typeof FollowersRoute
+  '/following': typeof FollowingRoute
+  '/gaming': typeof GamingRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/movies': typeof MoviesRoute
+  '/pay': typeof PayRoute
+  '/services': typeof ServicesRoute
+  '/sports': typeof SportsRoute
+  '/studio': typeof StudioRoute
+  '/trust': typeof TrustRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ai': typeof AiRoute
+  '/chat': typeof ChatRoute
+  '/education': typeof EducationRoute
+  '/followers': typeof FollowersRoute
+  '/following': typeof FollowingRoute
+  '/gaming': typeof GamingRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/movies': typeof MoviesRoute
+  '/pay': typeof PayRoute
+  '/services': typeof ServicesRoute
+  '/sports': typeof SportsRoute
+  '/studio': typeof StudioRoute
+  '/trust': typeof TrustRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ai': typeof AiRoute
+  '/chat': typeof ChatRoute
+  '/education': typeof EducationRoute
+  '/followers': typeof FollowersRoute
+  '/following': typeof FollowingRoute
+  '/gaming': typeof GamingRoute
+  '/marketplace': typeof MarketplaceRoute
+  '/movies': typeof MoviesRoute
+  '/pay': typeof PayRoute
+  '/services': typeof ServicesRoute
+  '/sports': typeof SportsRoute
+  '/studio': typeof StudioRoute
+  '/trust': typeof TrustRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/ai'
+    | '/chat'
+    | '/education'
+    | '/followers'
+    | '/following'
+    | '/gaming'
+    | '/marketplace'
+    | '/movies'
+    | '/pay'
+    | '/services'
+    | '/sports'
+    | '/studio'
+    | '/trust'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/ai'
+    | '/chat'
+    | '/education'
+    | '/followers'
+    | '/following'
+    | '/gaming'
+    | '/marketplace'
+    | '/movies'
+    | '/pay'
+    | '/services'
+    | '/sports'
+    | '/studio'
+    | '/trust'
+  id:
+    | '__root__'
+    | '/'
+    | '/ai'
+    | '/chat'
+    | '/education'
+    | '/followers'
+    | '/following'
+    | '/gaming'
+    | '/marketplace'
+    | '/movies'
+    | '/pay'
+    | '/services'
+    | '/sports'
+    | '/studio'
+    | '/trust'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AiRoute: typeof AiRoute
+  ChatRoute: typeof ChatRoute
+  EducationRoute: typeof EducationRoute
+  FollowersRoute: typeof FollowersRoute
+  FollowingRoute: typeof FollowingRoute
+  GamingRoute: typeof GamingRoute
+  MarketplaceRoute: typeof MarketplaceRoute
+  MoviesRoute: typeof MoviesRoute
+  PayRoute: typeof PayRoute
+  ServicesRoute: typeof ServicesRoute
+  SportsRoute: typeof SportsRoute
+  StudioRoute: typeof StudioRoute
+  TrustRoute: typeof TrustRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/trust': {
+      id: '/trust'
+      path: '/trust'
+      fullPath: '/trust'
+      preLoaderRoute: typeof TrustRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/studio': {
+      id: '/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof StudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sports': {
+      id: '/sports'
+      path: '/sports'
+      fullPath: '/sports'
+      preLoaderRoute: typeof SportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pay': {
+      id: '/pay'
+      path: '/pay'
+      fullPath: '/pay'
+      preLoaderRoute: typeof PayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/movies': {
+      id: '/movies'
+      path: '/movies'
+      fullPath: '/movies'
+      preLoaderRoute: typeof MoviesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketplace': {
+      id: '/marketplace'
+      path: '/marketplace'
+      fullPath: '/marketplace'
+      preLoaderRoute: typeof MarketplaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gaming': {
+      id: '/gaming'
+      path: '/gaming'
+      fullPath: '/gaming'
+      preLoaderRoute: typeof GamingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/following': {
+      id: '/following'
+      path: '/following'
+      fullPath: '/following'
+      preLoaderRoute: typeof FollowingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/followers': {
+      id: '/followers'
+      path: '/followers'
+      fullPath: '/followers'
+      preLoaderRoute: typeof FollowersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/education': {
+      id: '/education'
+      path: '/education'
+      fullPath: '/education'
+      preLoaderRoute: typeof EducationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai': {
+      id: '/ai'
+      path: '/ai'
+      fullPath: '/ai'
+      preLoaderRoute: typeof AiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,7 +317,30 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AiRoute: AiRoute,
+  ChatRoute: ChatRoute,
+  EducationRoute: EducationRoute,
+  FollowersRoute: FollowersRoute,
+  FollowingRoute: FollowingRoute,
+  GamingRoute: GamingRoute,
+  MarketplaceRoute: MarketplaceRoute,
+  MoviesRoute: MoviesRoute,
+  PayRoute: PayRoute,
+  ServicesRoute: ServicesRoute,
+  SportsRoute: SportsRoute,
+  StudioRoute: StudioRoute,
+  TrustRoute: TrustRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
