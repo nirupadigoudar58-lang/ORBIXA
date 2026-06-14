@@ -145,7 +145,7 @@ function Home() {
           {/* Founder */}
           <section className="rounded-2xl gradient-cosmic text-white p-5 shadow-glow-orange">
             <div className="flex items-center gap-3">
-              <img src={FOUNDER.avatar} alt="" className="size-14 rounded-full object-cover ring-2 ring-white/40" />
+              <img src={FOUNDER.avatar} alt="Nirupadi Goudar" className="size-14 rounded-full object-cover ring-2 ring-white/40" />
               <div>
                 <div className="font-semibold flex items-center gap-1">{FOUNDER.name} <BadgeCheck className="size-4 text-brand-orange" /></div>
                 <div className="text-xs text-white/80">{FOUNDER.title}</div>
