@@ -1,3 +1,5 @@
+import founderAsset from "@/assets/nirupadi-goudar.png.asset.json";
+
 // Centralized mock content for ORBIXA modules.
 // All images use Unsplash source URLs — no binaries shipped in the repo.
 
@@ -16,10 +18,10 @@ export const AVATARS = [
 ];
 
 export const FOUNDER = {
-  name: "Aarav Kapoor",
+  name: "Nirupadi Goudar",
   title: "Founder & CEO, ORBIXA",
   motto: "One app. Thirteen worlds. Infinite orbit.",
-  avatar: AVATARS[0],
+  avatar: founderAsset.url,
 };
 
 export const STORIES = [

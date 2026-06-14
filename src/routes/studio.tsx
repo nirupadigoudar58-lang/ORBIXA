@@ -14,7 +14,7 @@ function StudioPage() {
       <PageHeader eyebrow="Founder & Creator" title="Owner Studio" description="Run the ORBIXA universe — upload, broadcast, analyze and monetize." tone="gradient-cosmic" />
 
       <section className="rounded-2xl border bg-card p-6 flex flex-col md:flex-row md:items-center gap-6">
-        <img src={FOUNDER.avatar} alt="" className="size-24 rounded-2xl object-cover ring-4 ring-brand-orange/40" />
+        <img src={FOUNDER.avatar} alt="Nirupadi Goudar" className="size-24 rounded-2xl object-cover ring-4 ring-brand-orange/40" />
         <div className="flex-1">
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-bold">{FOUNDER.name}</h2>
