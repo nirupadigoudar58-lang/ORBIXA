@@ -2,11 +2,12 @@ import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import {
   Search, Bell, MessageCircle, Home, MessagesSquare, Users, Heart, Shield,
   Palette, Sparkles, GraduationCap, Film, Trophy, Gamepad2, ShoppingBag,
-  Wallet, Landmark, Menu, X,
+  Wallet, Landmark, Menu, X, LogIn, LogOut,
 } from "lucide-react";
 import { useState } from "react";
 import logoAsset from "@/assets/orbixa-logo.png.asset.json";
 import founderAsset from "@/assets/nirupadi-goudar.png.asset.json";
+import { useAuth } from "@/hooks/use-auth";
 
 const NAV: { to: string; label: string; icon: React.ComponentType<{ className?: string }>; tint: string }[] = [
   { to: "/", label: "Home", icon: Home, tint: "text-brand-orange" },
@@ -37,6 +38,7 @@ export function OrbixaLogo({ size = 36, withText = true }: { size?: number; with
 }
 
 function TopBar({ onMenu }: { onMenu: () => void }) {
+  const { user, signOut } = useAuth();
   return (
     <header className="sticky top-0 z-40 glass border-b border-border/60">
       <div className="flex h-16 items-center gap-3 px-4 lg:px-6">
@@ -62,11 +64,29 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
           <Bell className="size-5" />
           <span className="absolute top-1 right-1 size-2 rounded-full bg-brand-red" />
         </button>
-        <img
-          src={founderAsset.url}
-          alt="Nirupadi Goudar"
-          className="size-9 rounded-full object-cover ring-2 ring-brand-orange/60"
-        />
+        {user ? (
+          <div className="flex items-center gap-2">
+            <img
+              src={user.user_metadata?.avatar_url || founderAsset.url}
+              alt={user.user_metadata?.display_name || user.email || "Profile"}
+              className="size-9 rounded-full object-cover ring-2 ring-brand-orange/60"
+            />
+            <button
+              onClick={() => signOut()}
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground"
+              title="Sign out"
+            >
+              <LogOut className="size-3.5" /> Sign out
+            </button>
+          </div>
+        ) : (
+          <Link
+            to="/auth"
+            className="inline-flex items-center gap-1.5 rounded-full gradient-sunrise px-4 py-2 text-xs font-semibold text-white shadow-glow-orange"
+          >
+            <LogIn className="size-3.5" /> Sign in
+          </Link>
+        )}
       </div>
     </header>
   );
