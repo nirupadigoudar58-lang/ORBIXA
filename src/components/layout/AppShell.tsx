@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import logoAsset from "@/assets/orbixa-logo.png.asset.json";
+import founderAsset from "@/assets/nirupadi-goudar.png.asset.json";
 
 const NAV: { to: string; label: string; icon: React.ComponentType<{ className?: string }>; tint: string }[] = [
   { to: "/", label: "Home", icon: Home, tint: "text-brand-orange" },
@@ -62,8 +63,8 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
           <span className="absolute top-1 right-1 size-2 rounded-full bg-brand-red" />
         </button>
         <img
-          src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=120&h=120&q=80"
-          alt="Profile"
+          src={founderAsset.url}
+          alt="Nirupadi Goudar"
           className="size-9 rounded-full object-cover ring-2 ring-brand-orange/60"
         />
       </div>
