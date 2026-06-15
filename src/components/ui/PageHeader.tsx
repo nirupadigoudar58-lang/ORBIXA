@@ -19,10 +19,10 @@ export function PageHeader({
       <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           {eyebrow && (
-            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">{eyebrow}</div>
+            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-white/95">{eyebrow}</div>
           )}
           <h1 className="mt-1 text-2xl md:text-4xl font-bold tracking-tight">{title}</h1>
-          {description && <p className="mt-2 max-w-2xl text-sm md:text-base text-white/85">{description}</p>}
+          {description && <p className="mt-2 max-w-2xl text-sm md:text-base text-white/95">{description}</p>}
         </div>
         {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
       </div>

@@ -15,7 +15,7 @@ function EducationPage() {
     <div className="space-y-6">
       <PageHeader eyebrow="Learn anything" title="Education Hub" description="World-class courses, live cohorts and skill paths — taught by top creators."
         tone="gradient-vital"
-        actions={<div className="flex items-center gap-2 rounded-full bg-white/20 backdrop-blur px-3 py-2 text-sm w-72"><Search className="size-4" /><input placeholder="Search courses…" className="flex-1 bg-transparent outline-none placeholder:text-white/70" /></div>} />
+        actions={<div className="flex items-center gap-2 rounded-full bg-white/20 backdrop-blur px-3 py-2 text-sm w-72"><Search className="size-4" /><input placeholder="Search courses…" className="flex-1 bg-transparent outline-none placeholder:text-white/90" /></div>} />
 
       <div className="flex gap-2 overflow-x-auto scrollbar-none">
         {CATEGORIES.map((c, i) => (

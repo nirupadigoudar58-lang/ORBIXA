@@ -58,7 +58,7 @@ function AIPage() {
           <div className="rounded-2xl gradient-vital text-white p-5">
             <GraduationCap className="size-6" />
             <div className="mt-2 font-semibold">Study Mode</div>
-            <div className="text-sm text-white/85">Step-by-step solutions across 28 subjects, free for students.</div>
+            <div className="text-sm text-white/95">Step-by-step solutions across 28 subjects, free for students.</div>
           </div>
         </aside>
       </div>

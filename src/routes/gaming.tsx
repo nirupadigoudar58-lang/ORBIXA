@@ -49,7 +49,7 @@ function GamingPage() {
         <section className="rounded-2xl gradient-flame text-white p-6 shadow-glow-orange">
           <Gamepad2 className="size-8" />
           <h3 className="mt-2 text-xl font-bold">Orbit Royale World Cup</h3>
-          <p className="text-sm text-white/85">Prize pool ₹2 Crore · 32 teams · Finals in Mumbai</p>
+          <p className="text-sm text-white/95">Prize pool ₹2 Crore · 32 teams · Finals in Mumbai</p>
           <div className="mt-4 flex gap-2">
             <button className="rounded-full bg-white text-brand-navy px-4 py-2 text-sm font-semibold">Register</button>
             <button className="rounded-full bg-white/15 border border-white/30 px-4 py-2 text-sm">Watch trailer</button>
