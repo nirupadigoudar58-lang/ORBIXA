@@ -68,7 +68,7 @@ function ChatPage() {
               <div key={i} className={`flex ${m.from === "me" ? "justify-end" : "justify-start"}`}>
                 <div className={`max-w-xs md:max-w-md rounded-2xl px-4 py-2 text-sm shadow-soft ${m.from === "me" ? "gradient-sunrise text-white rounded-br-sm" : "bg-card rounded-bl-sm"}`}>
                   <div>{m.text}</div>
-                  <div className={`mt-1 flex items-center gap-1 text-[10px] ${m.from === "me" ? "text-white/80 justify-end" : "text-muted-foreground"}`}>
+                  <div className={`mt-1 flex items-center gap-1 text-[10px] ${m.from === "me" ? "text-white/95 justify-end" : "text-muted-foreground"}`}>
                     {m.time} {m.from === "me" && <CheckCheck className="size-3" />}
                   </div>
                 </div>

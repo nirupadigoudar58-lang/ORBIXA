@@ -18,7 +18,7 @@ function ServicesPage() {
           <button key={s.name} className={`group rounded-2xl text-white p-5 text-left shadow-soft hover:-translate-y-0.5 transition relative overflow-hidden ${s.color}`}>
             <Landmark className="size-7" />
             <div className="mt-3 text-lg font-bold">{s.name}</div>
-            <div className="text-sm text-white/85">{s.desc}</div>
+            <div className="text-sm text-white/95">{s.desc}</div>
             <ArrowRight className="absolute bottom-5 right-5 size-5 opacity-70 group-hover:translate-x-1 transition" />
           </button>
         ))}

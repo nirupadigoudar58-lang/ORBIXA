@@ -15,7 +15,7 @@ function MarketPage() {
     <div className="space-y-6">
       <PageHeader eyebrow="ORBIXA Marketplace" title="Everything you love. Faster." description="Free delivery on Premium · Verified sellers · 7-day returns."
         tone="gradient-sunrise"
-        actions={<div className="flex items-center gap-2 rounded-full bg-white/20 backdrop-blur px-3 py-2 text-sm w-80"><Search className="size-4" /><input placeholder="Search products, brands…" className="flex-1 bg-transparent outline-none placeholder:text-white/70" /></div>} />
+        actions={<div className="flex items-center gap-2 rounded-full bg-white/20 backdrop-blur px-3 py-2 text-sm w-80"><Search className="size-4" /><input placeholder="Search products, brands…" className="flex-1 bg-transparent outline-none placeholder:text-white/90" /></div>} />
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
         <div className="rounded-xl glass p-4 flex items-center gap-3"><Truck className="size-5 text-brand-orange" /> Free Premium delivery</div>

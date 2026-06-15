@@ -85,7 +85,7 @@ function StudioPage() {
         <Users className="size-10" />
         <div className="flex-1">
           <div className="font-semibold">Monetization is active</div>
-          <div className="text-sm text-white/85">You're earning from ads, super-fans, and ORBIXA Premium views.</div>
+          <div className="text-sm text-white/95">You're earning from ads, super-fans, and ORBIXA Premium views.</div>
         </div>
         <button className="rounded-lg bg-white/95 px-4 py-2 text-sm font-semibold text-brand-navy">Manage</button>
       </section>
