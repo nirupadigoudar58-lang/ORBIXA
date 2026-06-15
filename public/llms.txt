@@ -1,0 +1,21 @@
+# ORBIXA
+
+> ORBIXA is an all-in-one super app that brings together social networking, OTT streaming, live sports, marketplace shopping, digital payments, gaming, education, and AI assistance — all under one unified platform. Built for creators, viewers, shoppers, gamers, and learners who want one app for thirteen worlds.
+
+## Pages
+
+- [/](/): Home feed with stories, social posts, live sports highlights, activity updates, and creator stats.
+- [/chat](/chat): Friend chat for messaging and connecting with other users.
+- [/followers](/followers): Manage and view your followers list.
+- [/following](/following): Manage and view accounts you follow.
+- [/trust](/trust): Trust Center for safety, verification, and community guidelines.
+- [/studio](/studio): Owner Studio for creators to go live, manage content, and view analytics.
+- [/ai](/ai): OrbixAI — AI-powered assistant for queries, recommendations, and content help.
+- [/education](/education): Education hub for courses, learning content, and skill development.
+- [/movies](/movies): OTT movie streaming with watchlists, ratings, and curated collections.
+- [/sports](/sports): Live sports streaming, match scores, and real-time updates.
+- [/gaming](/gaming): Gaming zone with leaderboards, rankings, and game content.
+- [/marketplace](/marketplace): Marketplace for shopping, orders, and product discovery.
+- [/pay](/pay): Orbixa Pay — digital wallet and payment services.
+- [/services](/services): Digital services hub for tools and utilities.
+- [/auth](/auth): Sign in or create an account to access personalized features.
