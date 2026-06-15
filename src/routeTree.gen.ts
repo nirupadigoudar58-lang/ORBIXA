@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TrustRouteImport } from './routes/trust'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as SportsRouteImport } from './routes/sports'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as PayRouteImport } from './routes/pay'
 import { Route as MoviesRouteImport } from './routes/movies'
@@ -38,6 +39,11 @@ const StudioRoute = StudioRouteImport.update({
 const SportsRoute = SportsRouteImport.update({
   id: '/sports',
   path: '/sports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesRoute = ServicesRouteImport.update({
@@ -114,6 +120,7 @@ export interface FileRoutesByFullPath {
   '/movies': typeof MoviesRoute
   '/pay': typeof PayRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sports': typeof SportsRoute
   '/studio': typeof StudioRoute
   '/trust': typeof TrustRoute
@@ -131,6 +138,7 @@ export interface FileRoutesByTo {
   '/movies': typeof MoviesRoute
   '/pay': typeof PayRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sports': typeof SportsRoute
   '/studio': typeof StudioRoute
   '/trust': typeof TrustRoute
@@ -149,6 +157,7 @@ export interface FileRoutesById {
   '/movies': typeof MoviesRoute
   '/pay': typeof PayRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sports': typeof SportsRoute
   '/studio': typeof StudioRoute
   '/trust': typeof TrustRoute
@@ -168,6 +177,7 @@ export interface FileRouteTypes {
     | '/movies'
     | '/pay'
     | '/services'
+    | '/sitemap.xml'
     | '/sports'
     | '/studio'
     | '/trust'
@@ -185,6 +195,7 @@ export interface FileRouteTypes {
     | '/movies'
     | '/pay'
     | '/services'
+    | '/sitemap.xml'
     | '/sports'
     | '/studio'
     | '/trust'
@@ -202,6 +213,7 @@ export interface FileRouteTypes {
     | '/movies'
     | '/pay'
     | '/services'
+    | '/sitemap.xml'
     | '/sports'
     | '/studio'
     | '/trust'
@@ -220,6 +232,7 @@ export interface RootRouteChildren {
   MoviesRoute: typeof MoviesRoute
   PayRoute: typeof PayRoute
   ServicesRoute: typeof ServicesRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SportsRoute: typeof SportsRoute
   StudioRoute: typeof StudioRoute
   TrustRoute: typeof TrustRoute
@@ -246,6 +259,13 @@ declare module '@tanstack/react-router' {
       path: '/sports'
       fullPath: '/sports'
       preLoaderRoute: typeof SportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -348,6 +368,7 @@ const rootRouteChildren: RootRouteChildren = {
   MoviesRoute: MoviesRoute,
   PayRoute: PayRoute,
   ServicesRoute: ServicesRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SportsRoute: SportsRoute,
   StudioRoute: StudioRoute,
   TrustRoute: TrustRoute,
