@@ -9,12 +9,17 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as UniverseRouteImport } from './routes/universe'
 import { Route as TrustRouteImport } from './routes/trust'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as SportsRouteImport } from './routes/sports'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as PhotosRouteImport } from './routes/photos'
 import { Route as PayRouteImport } from './routes/pay'
+import { Route as NewsRouteImport } from './routes/news'
+import { Route as MusicRouteImport } from './routes/music'
 import { Route as MoviesRouteImport } from './routes/movies'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as GamingRouteImport } from './routes/gaming'
@@ -22,10 +27,17 @@ import { Route as FollowingRouteImport } from './routes/following'
 import { Route as FollowersRouteImport } from './routes/followers'
 import { Route as EducationRouteImport } from './routes/education'
 import { Route as ChatRouteImport } from './routes/chat'
+import { Route as BusinessRouteImport } from './routes/business'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AnalyticsRouteImport } from './routes/analytics'
 import { Route as AiRouteImport } from './routes/ai'
 import { Route as IndexRouteImport } from './routes/index'
 
+const UniverseRoute = UniverseRouteImport.update({
+  id: '/universe',
+  path: '/universe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrustRoute = TrustRouteImport.update({
   id: '/trust',
   path: '/trust',
@@ -51,9 +63,29 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PhotosRoute = PhotosRouteImport.update({
+  id: '/photos',
+  path: '/photos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PayRoute = PayRouteImport.update({
   id: '/pay',
   path: '/pay',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MusicRoute = MusicRouteImport.update({
+  id: '/music',
+  path: '/music',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MoviesRoute = MoviesRouteImport.update({
@@ -91,9 +123,19 @@ const ChatRoute = ChatRouteImport.update({
   path: '/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BusinessRoute = BusinessRouteImport.update({
+  id: '/business',
+  path: '/business',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalyticsRoute = AnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AiRoute = AiRouteImport.update({
@@ -110,7 +152,9 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ai': typeof AiRoute
+  '/analytics': typeof AnalyticsRoute
   '/auth': typeof AuthRoute
+  '/business': typeof BusinessRoute
   '/chat': typeof ChatRoute
   '/education': typeof EducationRoute
   '/followers': typeof FollowersRoute
@@ -118,17 +162,24 @@ export interface FileRoutesByFullPath {
   '/gaming': typeof GamingRoute
   '/marketplace': typeof MarketplaceRoute
   '/movies': typeof MoviesRoute
+  '/music': typeof MusicRoute
+  '/news': typeof NewsRoute
   '/pay': typeof PayRoute
+  '/photos': typeof PhotosRoute
+  '/profile': typeof ProfileRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sports': typeof SportsRoute
   '/studio': typeof StudioRoute
   '/trust': typeof TrustRoute
+  '/universe': typeof UniverseRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ai': typeof AiRoute
+  '/analytics': typeof AnalyticsRoute
   '/auth': typeof AuthRoute
+  '/business': typeof BusinessRoute
   '/chat': typeof ChatRoute
   '/education': typeof EducationRoute
   '/followers': typeof FollowersRoute
@@ -136,18 +187,25 @@ export interface FileRoutesByTo {
   '/gaming': typeof GamingRoute
   '/marketplace': typeof MarketplaceRoute
   '/movies': typeof MoviesRoute
+  '/music': typeof MusicRoute
+  '/news': typeof NewsRoute
   '/pay': typeof PayRoute
+  '/photos': typeof PhotosRoute
+  '/profile': typeof ProfileRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sports': typeof SportsRoute
   '/studio': typeof StudioRoute
   '/trust': typeof TrustRoute
+  '/universe': typeof UniverseRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ai': typeof AiRoute
+  '/analytics': typeof AnalyticsRoute
   '/auth': typeof AuthRoute
+  '/business': typeof BusinessRoute
   '/chat': typeof ChatRoute
   '/education': typeof EducationRoute
   '/followers': typeof FollowersRoute
@@ -155,19 +213,26 @@ export interface FileRoutesById {
   '/gaming': typeof GamingRoute
   '/marketplace': typeof MarketplaceRoute
   '/movies': typeof MoviesRoute
+  '/music': typeof MusicRoute
+  '/news': typeof NewsRoute
   '/pay': typeof PayRoute
+  '/photos': typeof PhotosRoute
+  '/profile': typeof ProfileRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sports': typeof SportsRoute
   '/studio': typeof StudioRoute
   '/trust': typeof TrustRoute
+  '/universe': typeof UniverseRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/ai'
+    | '/analytics'
     | '/auth'
+    | '/business'
     | '/chat'
     | '/education'
     | '/followers'
@@ -175,17 +240,24 @@ export interface FileRouteTypes {
     | '/gaming'
     | '/marketplace'
     | '/movies'
+    | '/music'
+    | '/news'
     | '/pay'
+    | '/photos'
+    | '/profile'
     | '/services'
     | '/sitemap.xml'
     | '/sports'
     | '/studio'
     | '/trust'
+    | '/universe'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/ai'
+    | '/analytics'
     | '/auth'
+    | '/business'
     | '/chat'
     | '/education'
     | '/followers'
@@ -193,17 +265,24 @@ export interface FileRouteTypes {
     | '/gaming'
     | '/marketplace'
     | '/movies'
+    | '/music'
+    | '/news'
     | '/pay'
+    | '/photos'
+    | '/profile'
     | '/services'
     | '/sitemap.xml'
     | '/sports'
     | '/studio'
     | '/trust'
+    | '/universe'
   id:
     | '__root__'
     | '/'
     | '/ai'
+    | '/analytics'
     | '/auth'
+    | '/business'
     | '/chat'
     | '/education'
     | '/followers'
@@ -211,18 +290,25 @@ export interface FileRouteTypes {
     | '/gaming'
     | '/marketplace'
     | '/movies'
+    | '/music'
+    | '/news'
     | '/pay'
+    | '/photos'
+    | '/profile'
     | '/services'
     | '/sitemap.xml'
     | '/sports'
     | '/studio'
     | '/trust'
+    | '/universe'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AiRoute: typeof AiRoute
+  AnalyticsRoute: typeof AnalyticsRoute
   AuthRoute: typeof AuthRoute
+  BusinessRoute: typeof BusinessRoute
   ChatRoute: typeof ChatRoute
   EducationRoute: typeof EducationRoute
   FollowersRoute: typeof FollowersRoute
@@ -230,16 +316,28 @@ export interface RootRouteChildren {
   GamingRoute: typeof GamingRoute
   MarketplaceRoute: typeof MarketplaceRoute
   MoviesRoute: typeof MoviesRoute
+  MusicRoute: typeof MusicRoute
+  NewsRoute: typeof NewsRoute
   PayRoute: typeof PayRoute
+  PhotosRoute: typeof PhotosRoute
+  ProfileRoute: typeof ProfileRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SportsRoute: typeof SportsRoute
   StudioRoute: typeof StudioRoute
   TrustRoute: typeof TrustRoute
+  UniverseRoute: typeof UniverseRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/universe': {
+      id: '/universe'
+      path: '/universe'
+      fullPath: '/universe'
+      preLoaderRoute: typeof UniverseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/trust': {
       id: '/trust'
       path: '/trust'
@@ -275,11 +373,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/photos': {
+      id: '/photos'
+      path: '/photos'
+      fullPath: '/photos'
+      preLoaderRoute: typeof PhotosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pay': {
       id: '/pay'
       path: '/pay'
       fullPath: '/pay'
       preLoaderRoute: typeof PayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/music': {
+      id: '/music'
+      path: '/music'
+      fullPath: '/music'
+      preLoaderRoute: typeof MusicRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/movies': {
@@ -331,11 +457,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/business': {
+      id: '/business'
+      path: '/business'
+      fullPath: '/business'
+      preLoaderRoute: typeof BusinessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analytics': {
+      id: '/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AnalyticsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ai': {
@@ -358,7 +498,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AiRoute: AiRoute,
+  AnalyticsRoute: AnalyticsRoute,
   AuthRoute: AuthRoute,
+  BusinessRoute: BusinessRoute,
   ChatRoute: ChatRoute,
   EducationRoute: EducationRoute,
   FollowersRoute: FollowersRoute,
@@ -366,12 +508,17 @@ const rootRouteChildren: RootRouteChildren = {
   GamingRoute: GamingRoute,
   MarketplaceRoute: MarketplaceRoute,
   MoviesRoute: MoviesRoute,
+  MusicRoute: MusicRoute,
+  NewsRoute: NewsRoute,
   PayRoute: PayRoute,
+  PhotosRoute: PhotosRoute,
+  ProfileRoute: ProfileRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SportsRoute: SportsRoute,
   StudioRoute: StudioRoute,
   TrustRoute: TrustRoute,
+  UniverseRoute: UniverseRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
