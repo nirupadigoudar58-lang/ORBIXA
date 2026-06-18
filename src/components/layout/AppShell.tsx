@@ -2,7 +2,8 @@ import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import {
   Search, Bell, MessageCircle, Home, MessagesSquare, Users, Heart, Shield,
   Palette, Sparkles, GraduationCap, Film, Trophy, Gamepad2, ShoppingBag,
-  Wallet, Landmark, Menu, X, LogIn, LogOut,
+  Wallet, Menu, X, LogIn, LogOut, Newspaper, Music, Image as ImageIcon,
+  Building2, BarChart3, User, Globe2,
 } from "lucide-react";
 import { useState } from "react";
 import logoAsset from "@/assets/orbixa-logo.png.asset.json";
@@ -11,19 +12,25 @@ import { useAuth } from "@/hooks/use-auth";
 
 const NAV: { to: string; label: string; icon: React.ComponentType<{ className?: string }>; tint: string }[] = [
   { to: "/", label: "Home", icon: Home, tint: "text-brand-orange" },
-  { to: "/chat", label: "Friend Chat", icon: MessagesSquare, tint: "text-brand-green" },
-  { to: "/followers", label: "Followers", icon: Users, tint: "text-brand-pink" },
-  { to: "/following", label: "Following", icon: Heart, tint: "text-brand-red" },
-  { to: "/trust", label: "Trust Center", icon: Shield, tint: "text-brand-green" },
-  { to: "/studio", label: "Owner Studio", icon: Palette, tint: "text-brand-orange" },
-  { to: "/ai", label: "OrbixAI", icon: Sparkles, tint: "text-brand-pink" },
-  { to: "/education", label: "Education", icon: GraduationCap, tint: "text-brand-green" },
+  { to: "/universe", label: "My Universe", icon: Globe2, tint: "text-brand-pink" },
+  { to: "/chat", label: "Chat", icon: MessagesSquare, tint: "text-brand-green" },
+  { to: "/followers", label: "Friends", icon: Users, tint: "text-brand-pink" },
+  { to: "/following", label: "Followers", icon: Heart, tint: "text-brand-red" },
   { to: "/movies", label: "Movies", icon: Film, tint: "text-brand-red" },
-  { to: "/sports", label: "Live Sports", icon: Trophy, tint: "text-brand-orange" },
+  { to: "/sports", label: "Sports", icon: Trophy, tint: "text-brand-orange" },
   { to: "/gaming", label: "Gaming", icon: Gamepad2, tint: "text-brand-pink" },
+  { to: "/education", label: "Education", icon: GraduationCap, tint: "text-brand-green" },
+  { to: "/ai", label: "OrbixAI", icon: Sparkles, tint: "text-brand-pink" },
   { to: "/marketplace", label: "Marketplace", icon: ShoppingBag, tint: "text-brand-orange" },
   { to: "/pay", label: "Orbixa Pay", icon: Wallet, tint: "text-brand-green" },
-  { to: "/services", label: "Digital Services", icon: Landmark, tint: "text-brand-red" },
+  { to: "/news", label: "News", icon: Newspaper, tint: "text-brand-orange" },
+  { to: "/music", label: "Music", icon: Music, tint: "text-brand-pink" },
+  { to: "/photos", label: "Photos", icon: ImageIcon, tint: "text-brand-green" },
+  { to: "/business", label: "Business Hub", icon: Building2, tint: "text-brand-orange" },
+  { to: "/analytics", label: "Analytics", icon: BarChart3, tint: "text-brand-pink" },
+  { to: "/trust", label: "Trust Center", icon: Shield, tint: "text-brand-green" },
+  { to: "/studio", label: "Creator Studio", icon: Palette, tint: "text-brand-orange" },
+  { to: "/profile", label: "Profile", icon: User, tint: "text-brand-red" },
 ];
 
 export function OrbixaLogo({ size = 36, withText = true }: { size?: number; withText?: boolean }) {
