@@ -168,3 +168,85 @@ export const DIGITAL_SERVICES = [
   { name: "Utility Bills", desc: "Power, water, gas", color: "gradient-sunrise" },
   { name: "Health Records", desc: "ABHA, prescriptions", color: "gradient-vital" },
 ];
+
+// --- Extended feed content ---
+
+export const REELS = [
+  { user: "nova.beats", img: u("1493225457124-a3eb161ffa5f", 600, 900), views: "2.4M", likes: "184K", song: "Skyline · Nova" },
+  { user: "esports.kai", img: u("1542751371-adc38448a05e", 600, 900), views: "1.1M", likes: "92K", song: "Hyperdrive" },
+  { user: "chef.aria", img: u("1504674900247-0877df9cc836", 600, 900), views: "812K", likes: "44K", song: "Slow Sunday" },
+  { user: "leo.travels", img: u("1507525428034-b723cf961d3e", 600, 900), views: "3.2M", likes: "210K", song: "Aegean Wind" },
+  { user: "maya_codes", img: u("1517694712202-14dd9538aa97", 600, 900), views: "640K", likes: "38K", song: "Late Commit" },
+  { user: "fc.barca", img: u("1508098682722-e99c43a406b2", 600, 900), views: "5.8M", likes: "412K", song: "Camp Nou Roar" },
+];
+
+export const TRENDING = [
+  { tag: "#IPL2026", posts: "284K posts", tone: "text-brand-orange" },
+  { tag: "#OrbixaAI", posts: "92K posts", tone: "text-brand-pink" },
+  { tag: "#ElClasico", posts: "1.2M posts", tone: "text-brand-red" },
+  { tag: "#NeonTokyo", posts: "48K posts", tone: "text-brand-green" },
+  { tag: "#CreatorEconomy", posts: "76K posts", tone: "text-brand-orange" },
+];
+
+export const SUGGESTIONS = [
+  { name: "Devika Roy", handle: "@devika", mutual: 12, avatar: AVATARS[5] },
+  { name: "Kabir Shah", handle: "@kabir", mutual: 8, avatar: AVATARS[6] },
+  { name: "Tara Verma", handle: "@tara", mutual: 4, avatar: AVATARS[2] },
+  { name: "Ishaan Patel", handle: "@ishaan", mutual: 2, avatar: AVATARS[3] },
+];
+
+export const NEWS = [
+  { cat: "Tech", title: "OrbixAI 3.0 launches multimodal agents for creators", src: "Orbixa News", time: "12m", img: u("1677442136019-21780ecad995", 600, 400) },
+  { cat: "Sports", title: "Mumbai Indians clinch a thrilling super-over win", src: "ESPN", time: "1h", img: u("1540747913346-19e32dc3e97e", 600, 400) },
+  { cat: "Finance", title: "Markets rally as inflation cools to 24-month low", src: "Bloomberg", time: "2h", img: u("1554224155-6726b3ff858f", 600, 400) },
+  { cat: "Entertainment", title: "Neon Tokyo sequel announced for 2027", src: "Variety", time: "4h", img: u("1542204165-65bf26472b9b", 600, 400) },
+];
+
+export const WEATHER = {
+  city: "Bengaluru, IN",
+  temp: 24,
+  cond: "Partly cloudy",
+  hi: 28, lo: 19,
+  hourly: [
+    { t: "Now", c: 24 }, { t: "1PM", c: 26 }, { t: "2PM", c: 27 },
+    { t: "3PM", c: 28 }, { t: "4PM", c: 27 }, { t: "5PM", c: 25 },
+  ],
+};
+
+export const CALENDAR_EVENTS = [
+  { time: "10:30", title: "Standup · ORBIXA Devs", tone: "bg-brand-orange" },
+  { time: "13:00", title: "Lunch with Priya", tone: "bg-brand-pink" },
+  { time: "16:00", title: "MI vs CSK · IPL Live", tone: "bg-brand-red" },
+  { time: "19:30", title: "Yoga · OrbixaHealth", tone: "bg-brand-green" },
+];
+
+export const AI_RECS = [
+  { icon: "film", title: "Try Quantum Drift tonight", reason: "Because you watched Neon Tokyo", to: "/movies" as const },
+  { icon: "shop", title: "Sony WH-1000XM5 dropped 14%", reason: "Matches your wishlist taste", to: "/marketplace" as const },
+  { icon: "edu", title: "Finish lesson 7 of React 19", reason: "You're 62% through this course", to: "/education" as const },
+  { icon: "ai", title: "Auto-summarize today's 48 unread chats", reason: "OrbixAI saves ~22 min", to: "/ai" as const },
+];
+
+export const MUSIC = [
+  { title: "Aegean Wind", artist: "Nova", img: u("1493225457124-a3eb161ffa5f", 400, 400), dur: "3:42" },
+  { title: "Hyperdrive", artist: "Kai", img: u("1511671782779-c97d3d27a1d4", 400, 400), dur: "4:08" },
+  { title: "Slow Sunday", artist: "Aria", img: u("1504384308090-c894fdcc538d", 400, 400), dur: "2:55" },
+  { title: "Camp Nou Roar", artist: "Barça FC", img: u("1493225457124-a3eb161ffa5f", 400, 400), dur: "3:21" },
+  { title: "Late Commit", artist: "Maya", img: u("1470225620780-dba8ba36b745", 400, 400), dur: "5:14" },
+];
+
+export const PHOTOS = [
+  "1507525428034-b723cf961d3e","1504674900247-0877df9cc836","1517694712202-14dd9538aa97",
+  "1508098682722-e99c43a406b2","1542204165-65bf26472b9b","1485846234645-a62644f84728",
+  "1502685104226-ee32379fefbe","1540747913346-19e32dc3e97e","1551958219-acbc608c6377",
+  "1496180470114-6ef490f3ff22","1493225457124-a3eb161ffa5f","1478720568477-152d9b164e26",
+].map((id) => u(id, 600, 600));
+
+export const BUSINESS_KPIS = [
+  { label: "Revenue (30d)", value: "₹48.2L", delta: "+12.4%", up: true },
+  { label: "Active Customers", value: "12,840", delta: "+3.1%", up: true },
+  { label: "Avg Order Value", value: "₹3,720", delta: "-1.2%", up: false },
+  { label: "Conversion", value: "4.8%", delta: "+0.6%", up: true },
+];
+
+export const ANALYTICS_SERIES = [12, 18, 14, 22, 28, 24, 32, 38, 34, 42, 48, 56];
