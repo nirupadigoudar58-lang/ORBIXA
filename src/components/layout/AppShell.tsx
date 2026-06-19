@@ -9,6 +9,9 @@ import { useState } from "react";
 import logoAsset from "@/assets/orbixa-logo.png.asset.json";
 import founderAsset from "@/assets/nirupadi-goudar.png.asset.json";
 import { useAuth } from "@/hooks/use-auth";
+import { FloatingAI } from "./FloatingAI";
+import { BottomNav } from "./BottomNav";
+import { ThemeToggle } from "./ThemeToggle";
 
 const NAV: { to: string; label: string; icon: React.ComponentType<{ className?: string }>; tint: string }[] = [
   { to: "/", label: "Home", icon: Home, tint: "text-brand-orange" },
@@ -63,6 +66,7 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
           <kbd className="hidden sm:inline rounded bg-background px-1.5 py-0.5 text-[10px] text-muted-foreground">⌘K</kbd>
         </div>
 
+        <ThemeToggle />
         <button className="relative rounded-full p-2 hover:bg-muted" aria-label="Messages">
           <MessageCircle className="size-5" />
           <span className="absolute top-1 right-1 size-2 rounded-full bg-brand-pink" />
@@ -170,11 +174,13 @@ export function AppShell() {
 
         <div className="flex-1 min-w-0">
           <TopBar onMenu={() => setOpen(true)} />
-          <main className="px-4 lg:px-6 py-6 max-w-[1500px] mx-auto">
+          <main className="px-4 lg:px-6 py-6 pb-24 lg:pb-6 max-w-[1500px] mx-auto animate-fade-in">
             <Outlet />
           </main>
         </div>
       </div>
+      <FloatingAI />
+      <BottomNav />
     </div>
   );
 }
