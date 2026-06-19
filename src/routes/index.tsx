@@ -1,11 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Heart, MessageCircle, Share2, Bookmark, MoreHorizontal, Plus, TrendingUp,
-  Trophy, Film, ShoppingBag, Wallet, Gamepad2, Bell, Users, Sparkles, Play,
+  Film, ShoppingBag, Wallet, Gamepad2, Sparkles, Play, GraduationCap,
   BadgeCheck, Activity, Newspaper, Cloud, Calendar, Volume2, UserPlus,
+  Search, Music, MessagesSquare,
 } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
 import {
-  STORIES, POSTS, ACTIVITY, LIVE_MATCHES, MOVIE_ROWS, FOUNDER,
+  STORIES, POSTS, MOVIE_ROWS, FOUNDER,
   REELS, TRENDING, SUGGESTIONS, NEWS, WEATHER, CALENDAR_EVENTS, AI_RECS,
 } from "@/data/mock";
 
@@ -13,60 +15,75 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Home · ORBIXA" },
-      { name: "description", content: "Your ORBIXA home: stories, reels, social feed, live sports, trending, AI and news — all in one orbit." },
+      { name: "description", content: "Welcome to ORBIXA — one app for chat, learning, shopping, payments, movies, music and AI." },
       { property: "og:title", content: "Home · ORBIXA" },
-      { property: "og:description", content: "Stories, reels, feed, live sports, trending and AI — all in one orbit." },
+      { property: "og:description", content: "Chat. Learn. Shop. Pay. Watch. Powered by AI." },
     ],
   }),
   component: Home,
 });
 
-type StatProps = { icon: React.ComponentType<{ className?: string }>; label: string; value: string; hint: string; tone: string; live?: boolean };
-function StatCard({ icon: Icon, label, value, hint, tone, live }: StatProps) {
-  return (
-    <div className="glass rounded-2xl p-4 shadow-soft hover:-translate-y-0.5 transition">
-      <div className="flex items-start justify-between">
-        <div className={`flex size-10 items-center justify-center rounded-xl ${tone}`}>
-          <Icon className="size-5 text-white" />
-        </div>
-        {live && <span className="rounded-full bg-brand-red/15 px-2 py-0.5 text-[10px] font-semibold text-brand-red animate-orbit-pulse">LIVE</span>}
-      </div>
-      <div className="mt-3 text-2xl font-bold">{value}</div>
-      <div className="text-sm font-medium">{label}</div>
-      <div className="text-xs text-muted-foreground mt-0.5">{hint}</div>
-    </div>
-  );
+const QUICK = [
+  { to: "/education", label: "Continue Learning", icon: GraduationCap, tone: "gradient-vital" },
+  { to: "/chat", label: "Messages", icon: MessagesSquare, tone: "gradient-sunrise" },
+  { to: "/pay", label: "Payments", icon: Wallet, tone: "gradient-flame" },
+  { to: "/marketplace", label: "Shopping", icon: ShoppingBag, tone: "gradient-sunrise" },
+  { to: "/movies", label: "Movies", icon: Film, tone: "gradient-cosmic" },
+  { to: "/music", label: "Music", icon: Music, tone: "gradient-vital" },
+  { to: "/gaming", label: "Gaming", icon: Gamepad2, tone: "gradient-flame" },
+  { to: "/ai", label: "AI Assistant", icon: Sparkles, tone: "gradient-cosmic" },
+] as const;
+
+function greet() {
+  const h = new Date().getHours();
+  if (h < 12) return "Good morning";
+  if (h < 17) return "Good afternoon";
+  return "Good evening";
 }
 
 function Home() {
+  const { user } = useAuth();
   const recIcon: Record<string, any> = { film: Film, shop: ShoppingBag, edu: Sparkles, ai: Sparkles };
+  const name = user?.user_metadata?.display_name || user?.email?.split("@")[0] || "friend";
   return (
     <div className="space-y-6">
-      {/* Welcome banner */}
-      <section className="relative overflow-hidden rounded-3xl gradient-cosmic text-white p-6 md:p-10 shadow-glow-pink">
-        <div className="absolute -right-16 -top-16 size-80 rounded-full bg-brand-orange/30 blur-3xl" />
-        <div className="absolute -left-10 -bottom-16 size-72 rounded-full bg-brand-pink/30 blur-3xl" />
-        <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur">
-              <Sparkles className="size-3.5" /> Welcome to the Universe
-            </div>
-            <h1 className="mt-3 text-3xl md:text-5xl font-bold tracking-tight">
-              One app. <span className="text-gradient-sunrise">Eighteen worlds.</span>
-            </h1>
-            <p className="mt-2 max-w-xl text-sm md:text-base text-white/80">
-              Social, OTT, live sports, marketplace, payments, gaming, education, music, news & AI — all under ORBIXA.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link to="/universe" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-brand-navy hover:bg-white/90">
-              <Sparkles className="size-4" /> Open My Universe
-            </Link>
-            <Link to="/movies" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold text-white border border-white/20 hover:bg-white/20">
-              <Play className="size-4" /> Watch Now
-            </Link>
-          </div>
+      {/* Welcome */}
+      <section className="space-y-4 animate-fade-in">
+        <div>
+          <div className="text-sm text-muted-foreground">{greet()},</div>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
+            Welcome to <span className="text-gradient-sunrise">ORBIXA</span> <span className="font-normal">— {name} 👋</span>
+          </h1>
+          <p className="text-sm text-muted-foreground mt-1">One platform. Infinite possibilities.</p>
         </div>
+
+        {/* Hero search */}
+        <div className="flex items-center gap-2 rounded-2xl bg-card border shadow-soft px-4 py-3 hover:border-brand-orange/50 transition">
+          <Search className="size-5 text-muted-foreground shrink-0" />
+          <input
+            placeholder="Search anything — people, movies, courses, products…"
+            className="flex-1 bg-transparent outline-none text-sm placeholder:text-muted-foreground"
+          />
+          <Link to="/ai" className="hidden sm:inline-flex items-center gap-1.5 rounded-full gradient-sunrise text-white px-3 py-1.5 text-xs font-semibold shadow-glow-orange hover:scale-105 transition">
+            <Sparkles className="size-3.5" /> Ask AI
+          </Link>
+        </div>
+      </section>
+
+      {/* Quick access tiles */}
+      <section className="grid grid-cols-4 md:grid-cols-8 gap-3">
+        {QUICK.map(({ to, label, icon: Icon, tone }) => (
+          <Link
+            key={to}
+            to={to}
+            className="group flex flex-col items-center gap-2 rounded-2xl border bg-card p-3 hover:-translate-y-1 hover:shadow-soft transition"
+          >
+            <span className={`grid place-items-center size-12 rounded-xl ${tone} text-white shadow-soft group-hover:scale-110 transition`}>
+              <Icon className="size-5" />
+            </span>
+            <span className="text-[11px] font-medium text-center leading-tight">{label}</span>
+          </Link>
+        ))}
       </section>
 
       {/* Trending bar */}
@@ -80,17 +97,6 @@ function Home() {
         ))}
       </section>
 
-      {/* Stats */}
-      <section className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-4 gap-3">
-        <StatCard icon={Users} label="New Followers" value="+1,248" hint="last 24h" tone="gradient-sunrise" />
-        <StatCard icon={Bell} label="Notifications" value="32" hint="6 unread" tone="gradient-flame" />
-        <StatCard icon={Trophy} label="Live Sports" value="14" hint="MI vs CSK live" tone="gradient-vital" live />
-        <StatCard icon={Film} label="Movies Queued" value="8" hint="2 ready to watch" tone="gradient-cosmic" />
-        <StatCard icon={ShoppingBag} label="Orders" value="3" hint="1 out for delivery" tone="gradient-sunrise" />
-        <StatCard icon={Wallet} label="Wallet" value="₹48,920" hint="+₹2,500 today" tone="gradient-vital" />
-        <StatCard icon={Gamepad2} label="Game Rank" value="#412" hint="Orbit Royale" tone="gradient-flame" />
-        <StatCard icon={TrendingUp} label="Creator Reach" value="284K" hint="+12% this week" tone="gradient-cosmic" />
-      </section>
 
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_360px] gap-6">
         {/* Feed column */}
