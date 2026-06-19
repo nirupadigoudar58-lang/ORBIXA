@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import {
-  STORIES, POSTS, MOVIE_ROWS, FOUNDER,
+  STORIES, POSTS, ACTIVITY, LIVE_MATCHES, MOVIE_ROWS, FOUNDER,
   REELS, TRENDING, SUGGESTIONS, NEWS, WEATHER, CALENDAR_EVENTS, AI_RECS,
 } from "@/data/mock";
 
