@@ -1,4 +1,4 @@
-import founderAsset from "@/assets/nirupadi-goudar.png.asset.json";
+import founderAsset from "@/assets/nirupadi-profile.png.asset.json";
 
 // Centralized mock content for ORBIXA modules.
 // All images use Unsplash source URLs — no binaries shipped in the repo.

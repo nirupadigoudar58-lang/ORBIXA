@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import logoAsset from "@/assets/orbixa-logo.png.asset.json";
-import founderAsset from "@/assets/nirupadi-goudar.png.asset.json";
+import founderAsset from "@/assets/nirupadi-profile.png.asset.json";
 import { useAuth } from "@/hooks/use-auth";
 import { FloatingAI } from "./FloatingAI";
 import { BottomNav } from "./BottomNav";
