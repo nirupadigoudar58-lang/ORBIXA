@@ -2,18 +2,27 @@ import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    const saved = localStorage.getItem("orbixa-theme");
-    if (saved) return saved === "dark";
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
+  const [mounted, setMounted] = useState(false);
+  const [dark, setDark] = useState(false);
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("dark", dark);
+    const saved = localStorage.getItem("orbixa-theme");
+    const initial = saved
+      ? saved === "dark"
+      : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setDark(initial);
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
+    document.documentElement.classList.toggle("dark", dark);
     localStorage.setItem("orbixa-theme", dark ? "dark" : "light");
-  }, [dark]);
+  }, [dark, mounted]);
+
+  if (!mounted) {
+    return <div className="size-9 rounded-full" aria-hidden />;
+  }
 
   return (
     <button
